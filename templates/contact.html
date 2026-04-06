@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Us - Red Velvet</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<h1 class="contact-title">Contact Us</h1>
+<p class="contact-sub">
+    We would love to hear from you. Share your thoughts and queries with us!
+</p>
+
+<!-- ✅ SUCCESS MESSAGE -->
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <p style="color: green; text-align:center; font-weight:bold;">
+      {{ messages[0] }}
+    </p>
+  {% endif %}
+{% endwith %}
+
+<div class="contact-container">
+
+    <!-- LEFT FORM -->
+    <div class="contact-form">
+
+        <!-- ✅ FORM START -->
+        <form method="POST">
+
+            <label>First Name: *</label>
+            <input type="text" name="first_name" required>
+
+            <label>Last Name: *</label>
+            <input type="text" name="last_name" required>
+
+            <label>Mobile: *</label>
+            <input type="text" name="mobile" required>
+
+            <label>Email: *</label>
+            <input type="email" name="email" required>
+
+            <label>City: *</label>
+            <input type="text" name="city" required>
+
+            <label>Zip Code: *</label>
+            <input type="text" name="zip_code" required>
+
+            <div class="contact-buttons">
+                <button type="submit" class="btn-submit">SUBMIT</button>
+                <button type="reset" class="btn-reset">RESET</button>
+            </div>
+
+        </form>
+        <!-- ✅ FORM END -->
+
+    </div>
+
+    <!-- RIGHT DETAILS -->
+    <div class="contact-info">
+
+        <h3>Red Velvet Cake Shop</h3>
+
+        <p><b>Registered Address:</b><br>
+         Shop 2, Mahila Samaj Vikas Kendra, Chembur, 
+         Mumbai, Maharashtra, India</p>
+
+        <p><b>Contact Details:</b><br>
+        📞 +91 9876543210<br>
+        📧 redvelvet@email.com</p>
+
+    </div>
+
+</div>
+
+</body>
+</html>

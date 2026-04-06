@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    <h2>🎂 Red Velvet Admin</h2>
+    <a href="/logout">Logout</a>
+</div>
+
+<div class="container">
+    <h2>Welcome {{ user }}</h2>
+
+    <h3>Analytics Dashboard</h3>
+
+    <p>Total Users: {{ users }}</p>
+    <p>Total Visitors: {{ visitors }}</p>
+
+    <a href="/cakes" class="btn">View Cakes</a>
+    <a href="/orders" class="btn">View Orders</a>
+</div>
+
+</body>
+</html>

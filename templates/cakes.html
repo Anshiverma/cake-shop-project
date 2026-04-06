@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cakes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    <h2>🎂 Cakes</h2>
+    <a href="/dashboard">Back</a>
+</div>
+
+
+    <div class="cake-list">
+        {% for cake in cakes %}
+        <div class="cake-card">
+
+            <img src="{{ url_for('static', filename='images/' + cake.image) }}">
+
+            <h3>{{ cake.name }}</h3>
+            <p class="price">₹{{ cake.price }}</p>
+
+            <a href="/add_to_cart/{{ cake.id }}">
+                <button class="add-btn">ADD +</button>
+            </a>
+
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+<!-- ✅ VIEW CART BAR -->
+<div class="cart-bar">
+    <span>🛒 View Cart</span>
+    <a href="/orders" class="cart-bar">
+    🛒 View Cart →
+</a>
+</div>
+
+</body>
+</html>

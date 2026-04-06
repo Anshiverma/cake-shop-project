@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- 🔴 HEADER -->
+<div class="payment-header">
+    <h1>🎂 Red Velvet Cake Shop</h1>
+</div>
+
+<div class="payment-container">
+
+    <!-- TOTAL -->
+    <div class="total-box">
+        <h2>Total Amount</h2>
+        <p>₹{{ total }}</p>
+    </div>
+
+    <!-- PAYMENT OPTIONS -->
+    <div class="payment-options">
+        <h3>Select Payment Method</h3>
+
+        <label>
+            <input type="radio" name="pay" value="upi" onclick="showOption()">
+            Google Pay / PhonePe
+        </label>
+
+        <label>
+            <input type="radio" name="pay" value="card" onclick="showOption()">
+            Debit / Credit Card
+        </label>
+
+        <label>
+            <input type="radio" name="pay" value="cash" onclick="showOption()">
+            Cash on Delivery
+        </label>
+    </div>
+
+    <!-- UPI QR -->
+    <div id="upi-box" style="display:none; text-align:center; margin-top:20px;">
+        <h3>Scan & Pay</h3>
+        <img src="{{ url_for('static', filename='images/qr.png') }}" width="200">
+    </div>
+
+    <!-- CARD FORM -->
+    <div id="card-box" style="display:none; margin-top:20px; text-align:center;">
+        <input type="text" placeholder="Card Holder Name"><br>
+        <input type="text" placeholder="Card Number"><br>
+        <input type="text" placeholder="Expiry (MM/YY)"><br>
+        <input type="text" placeholder="CVV"><br>
+    </div>
+
+    <!-- PAY BUTTON -->
+    <button class="pay-btn" onclick="makePayment()">Pay Now</button>
+
+    <!-- SUCCESS MESSAGE -->
+    <p id="success-msg" style="display:none; color:green; font-weight:bold; margin-top:15px;">
+        🎉 Thank you! Payment Successful. Enjoy your cakes 🍰
+    </p>
+
+</div>
+
+<!-- SCRIPT -->
+<script>
+function showOption() {
+    let method = document.querySelector('input[name="pay"]:checked').value;
+
+    document.getElementById("upi-box").style.display = "none";
+    document.getElementById("card-box").style.display = "none";
+
+    if (method === "upi") {
+        document.getElementById("upi-box").style.display = "block";
+    } 
+    else if (method === "card") {
+        document.getElementById("card-box").style.display = "block";
+    }
+}
+
+
+function makePayment() {
+    let selected = document.querySelector('input[name="pay"]:checked');
+
+    if (!selected) {
+        alert("Please select a payment method");
+        return;
+    }
+
+    document.getElementById("success-msg").style.display = "block";
+
+    // ⏳ After 2 seconds → clear cart + redirect
+    setTimeout(function() {
+        window.location.href = "/clear_cart";
+    }, 2000);
+}
+
+</script>
+
+</body>
+</html>

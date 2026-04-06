@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- 🔴 TOP HEADER -->
+<div class="cart-header">
+    <h1>🎂 Red Velvet Cake Shop</h1>
+    <p>Your Sweet Cart</p>
+</div>
+
+<div class="cart-container">
+
+    {% for item in orders %}
+    <div class="cart-item">
+
+        <div class="item-info">
+            <h3>{{ item.cake_name }}</h3>
+            <p>₹{{ item.price }}</p>
+        </div>
+
+        <div class="qty-box">
+            <a href="/decrease/{{ item.id }}">-</a>
+            <span>{{ item.quantity }}</span>
+            <a href="/increase/{{ item.id }}">+</a>
+        </div>
+
+        <div class="item-total">
+            ₹{{ item.price * item.quantity }}
+        </div>
+
+    </div>
+    {% endfor %}
+
+</div>
+
+<!-- 💳 PAY BAR -->
+<a href="/payment" class="pay-bar">
+    Pay ₹{{ total }} →
+</a>
+
+</body>
+</html>

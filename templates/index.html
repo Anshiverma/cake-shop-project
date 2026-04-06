@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Red Velvet Cake Shop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">Red Velvet</div>
+
+    <div class="menu">
+        <a href="/">Home</a>
+        <a href="/about">About Us</a>
+        <a href="/cakes">Products</a>
+        <a href="#">Contact</a>
+    </div>
+
+    <div class="actions">
+        <input type="text" placeholder="Search">
+        <a href="/cakes" class="order-btn">Order Online</a>
+    </div>
+</div>
+
+<!-- HERO BANNER -->
+
+
+<div class="hero">
+    <div class="hero-text">
+        <h1>Slice into endless delight!</h1>
+
+        <p>PICK FROM OUR SWEET TREATS</p>
+
+        <a href="/cakes" class="order-btn-main">ORDER NOW</a>
+    </div>
+</div>
+
+<!-- TEXT SECTION -->
+<div class="intro">
+    <h1>Food of The Gods, Freshly Baked!</h1>
+    <p>
+        Since 2026, we’ve been serving our customers the best quality treats,
+        traditionally made and presented with care.
+    </p>
+</div>
+
+<!-- FEATURES SECTION -->
+<div class="features">
+
+    <div class="feature">
+        <h3>AUTHENTIC RECIPES</h3>
+        <p>Our products are based on traditional home-style recipes using fresh ingredients.</p>
+    </div>
+
+    <div class="feature center">
+        <img src="{{ url_for('static', filename='images/shop.png') }}" width="200">
+    </div>
+
+    <div class="feature">
+        <h3>COMMITTED TO QUALITY</h3>
+        <p>From our ingredients to our kitchen operations, we always prioritize quality.</p>
+    </div>
+
+</div>
+
+<div class="features">
+
+    <div class="feature">
+        <h3>BAKED WITH LOVE</h3>
+        <p>Every cake is made with passion to bring smiles.</p>
+    </div>
+
+    <div class="feature">
+        <h3>HONESTLY PRICED</h3>
+        <p>We offer the best products at the right price.</p>
+    </div>
+
+</div>
+
+<!-- KNOW MORE BUTTON -->
+<div class="know-more">
+    <a href="/about" class="btn">Know More</a>
+</div>
+
+</body>
+</html>
